@@ -11,6 +11,18 @@ function todayStr() {
   ).padStart(2, "0")}`;
 }
 
+function formatTimeAMPM(timeStr) {
+  if (!timeStr) return timeStr;
+  const [hoursStr, minutesStr] = timeStr.split(":");
+  let hours = parseInt(hoursStr, 10);
+  const minutes = (minutesStr || "00").padStart(2, "0");
+  if (Number.isNaN(hours)) return timeStr;
+  const period = hours >= 12 ? "PM" : "AM";
+  hours = hours % 12;
+  if (hours === 0) hours = 12;
+  return `${hours}:${minutes} ${period}`;
+}
+
 export default function CardDetail() {
   const { cardId } = useParams();
   const label = CARDS.find((c) => c.id === cardId)?.label || cardId;
@@ -92,7 +104,7 @@ export default function CardDetail() {
           <div className="big-list">
             {entries.map((e) => (
               <div className="big-list-row" key={e._id}>
-                <span className="time">Scheduled: {e.time}</span>
+                <span className="time">Scheduled: {formatTimeAMPM(e.time)}</span>
                 <span className="number">{e.number}</span>
               </div>
             ))}
