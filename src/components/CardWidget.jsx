@@ -12,6 +12,7 @@ export default function CardWidget({ cardId, label }) {
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
+
   async function load() {
     try {
       const res = await api.get(`/${cardId}`);
@@ -23,6 +24,19 @@ export default function CardWidget({ cardId, label }) {
     }
   }
 
+
+
+  function formatTimeAMPM(timeStr) {
+    if (!timeStr) return timeStr;
+    const [hoursStr, minutesStr] = timeStr.split(":");
+    let hours = parseInt(hoursStr, 10);
+    const minutes = (minutesStr || "00").padStart(2, "0");
+    if (Number.isNaN(hours)) return timeStr;
+    const period = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12;
+    if (hours === 0) hours = 12;
+    return `${hours}:${minutes} ${period}`;
+  }
   useEffect(() => {
     load();
     const interval = setInterval(load, 20000); // refresh every 20s
@@ -40,7 +54,7 @@ export default function CardWidget({ cardId, label }) {
         <ul className="entry-list">
           {entries.map((e) => (
             <li key={e._id}>
-              <span className="time">{e.time}</span>
+              <span className="time">{formatTimeAMPM(e.time)}</span>
               <span className="number">{e.number}</span>
             </li>
           ))}
