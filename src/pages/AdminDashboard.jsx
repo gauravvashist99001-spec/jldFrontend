@@ -36,6 +36,19 @@ export default function AdminDashboard() {
     loadEntries();
   }, [cardId, date]);
 
+  function formatTimeAMPM(timeStr) {
+    if (!timeStr) return timeStr;
+    const [hoursStr, minutesStr] = timeStr.split(":");
+    let hours = parseInt(hoursStr, 10);
+    const minutes = (minutesStr || "00").padStart(2, "0");
+    if (Number.isNaN(hours)) return timeStr;
+    const period = hours >= 12 ? "PM" : "AM";
+    hours = hours % 12;
+    if (hours === 0) hours = 12;
+    return `${hours}:${minutes} ${period}`;
+  }
+
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError("");
@@ -172,7 +185,7 @@ export default function AdminDashboard() {
                     </div>
                   ) : (
                     <div className="big-list-row" key={e._id}>
-                      <span className="time">{e.time}</span>
+                      <span className="time">{formatTimeAMPM(e.time)}</span>
                       <span className="number">{e.number}</span>
                       <div className="row-actions">
                         <button className="secondary small" onClick={() => startEdit(e)}>
