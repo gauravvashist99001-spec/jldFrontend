@@ -13,14 +13,16 @@ export default function Navbar() {
     <div className="navbar">
       <Link to="/"><h1>📊 CDL result</h1></Link>
       <div className="nav-links">
-        {isAdmin ? (
+        {/* {isAdmin ? (
           <>
             <Link to="/admin/dashboard">Admin Dashboard</Link>
             <button onClick={logout}>Logout</button>
           </>
-        ) : (
-          <Link to="/admin/login">Admin Login</Link>
-        )}
+        ) :
+          (
+            <Link to="/admin/login">Admin Login</Link>
+          )
+        } */}
       </div>
     </div>
   );
